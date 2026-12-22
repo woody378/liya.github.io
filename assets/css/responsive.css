@@ -1,0 +1,228 @@
+/* ============================================================
+   responsive.css — адаптив и доступность (уменьшение движения)
+   ============================================================ */
+
+@media (max-width: 1120px) {
+  .nav { gap: 20px; }
+  .nav a { font-size: 11px; letter-spacing: 0.07em; }
+}
+
+@media (max-width: 1024px) {
+  .site-header__inner { gap: 16px; }
+  .hero__grid { column-gap: 20px; }
+  .globe { --size: clamp(270px, 30vw, 360px); }
+  .section-head__aside { max-width: 280px; }
+}
+
+/* ---------- Планшет: hero в одну колонку ---------- */
+@media (max-width: 960px) {
+  .nav { display: none; }
+
+  .hero {
+    min-height: 0;
+    padding: clamp(118px, 16vh, 150px) 0 64px;
+  }
+  .hero__grid { grid-template-columns: minmax(0, 1fr); row-gap: 34px; }
+  .hero__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 740px;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .hero__title { align-items: center; }
+  .hero__title-top,
+  .hero__title-bottom { margin-left: 0; }
+  .hero__year { margin-left: 0; font-size: clamp(6.2rem, 21vw, 10.5rem); }
+  .hero__title-bottom { font-size: clamp(2.4rem, 6.4vw, 3.7rem); }
+  .hero__lead { margin-inline: auto; }
+  .hero__actions { justify-content: center; }
+  .hero__visual { min-height: 0; margin-top: 38px; }
+  .hero__lights { top: -64px; width: min(100%, 600px); }
+  .globe { --size: clamp(270px, 46vw, 380px); }
+  .twinkle--1 { left: 8%; }
+  .twinkle--2 { right: 8%; }
+  .twinkle--3 { left: 10%; }
+  .twinkle--4 { right: 12%; }
+  .orb--teal { top: -6%; right: -25%; width: 480px; height: 480px; }
+  .hero__arc { right: -430px; }
+
+  .wish-card,
+  .wish-card--lg { grid-column: span 6; min-height: 300px; }
+  .wish-card--banner,
+  .wish-card:nth-of-type(5) { grid-column: span 12; min-height: 0; }
+
+  .love__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "letter" "list";
+    row-gap: 36px;
+  }
+  .love__head { max-width: 720px; }
+  .love__lead { max-width: 600px; }
+  .love__letter-wrap,
+  .love__list-wrap { width: 100%; max-width: 720px; margin-inline: auto; }
+}
+
+@media (max-width: 860px) {
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .section-head__aside { max-width: 560px; margin: 0; }
+}
+
+/* ---------- Небольшие планшеты и крупные телефоны ---------- */
+@media (max-width: 760px) {
+  .section { padding: 76px 0; }
+  .section-head { margin-bottom: 34px; }
+  .brand__label { display: none; }
+
+  .wish-panel { min-height: 0; padding: 64px 20px 70px; }
+  .wish-panel__moon { top: 7%; right: 7%; opacity: 0.82; }
+  .wish-panel__message { min-height: 4.4em; font-size: clamp(1.2rem, 4vw, 1.45rem); }
+
+  .letter { padding: 48px 26px 36px; border-radius: 6px 16px 16px 6px; }
+  .letter__seal { top: -20px; right: 18px; }
+
+  .finale__panel { padding: 62px 20px 76px; }
+}
+
+@media (max-width: 640px) {
+  .wish-card,
+  .wish-card--lg { grid-column: span 12; min-height: 0; }
+  .wish-card--banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .wish-card__banner-note { align-self: flex-start; margin: 0; }
+  .wish-card__title { font-size: clamp(1.7rem, 6.2vw, 2.1rem); }
+  .wish-card--lg .wish-card__title,
+  .wish-card__banner-copy .wish-card__title { font-size: clamp(1.8rem, 6.8vw, 2.25rem); }
+
+  .finale__actions { flex-direction: column; width: 100%; max-width: 320px; }
+  .finale__actions .btn { width: 100%; }
+
+  .site-footer__inner { flex-direction: column; gap: 14px; text-align: center; }
+}
+
+@media (max-width: 560px) {
+  .hero { padding: 112px 0 52px; }
+  .hero__badge { padding: 9px 13px; font-size: 9.5px; letter-spacing: 0.16em; }
+  .hero__title { margin-bottom: 20px; }
+  .hero__title-top { font-size: clamp(2.1rem, 9vw, 2.8rem); }
+  .hero__year { font-size: clamp(5.8rem, 28vw, 8.4rem); }
+  .hero__title-bottom { font-size: clamp(2.05rem, 8.6vw, 2.8rem); }
+  .hero__lead { margin-bottom: 24px; font-size: 15.5px; line-height: 1.68; }
+  .hero__actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 340px;
+    margin-bottom: 26px;
+  }
+  .hero__actions .btn { width: 100%; }
+  .countdown { width: 100%; max-width: 360px; padding: 15px 16px 16px; }
+  .countdown__grid { justify-content: space-between; gap: 4px; }
+  .countdown__cell { flex: 1; min-width: 0; }
+  .countdown__num { font-size: clamp(1.9rem, 8vw, 2.4rem); }
+  .hero__visual { margin-top: 22px; }
+  .hero__lights { top: -52px; }
+  .globe { --size: clamp(248px, 72vw, 330px); }
+  .globe-hint { margin-top: 14px; }
+  .twinkle--1 { top: 10%; left: 4%; width: 18px; height: 18px; }
+  .twinkle--2 { top: 26%; right: 3%; }
+  .twinkle--3 { bottom: 22%; left: 5%; }
+  .twinkle--4 { right: 5%; }
+
+  .eyebrow { margin-bottom: 16px; font-size: 10px; gap: 12px; letter-spacing: 0.2em; }
+  .eyebrow::before, .eyebrow--center::after { width: 24px; }
+  .section-title { font-size: clamp(2.05rem, 9vw, 2.8rem); }
+  .wish-panel .section-title { font-size: clamp(2rem, 8.6vw, 2.6rem); }
+  .wish-panel { padding: 58px 18px 62px; border-radius: 26px; }
+  .wish-panel__btn { width: 100%; max-width: 320px; }
+
+  .letter { margin-top: 4px; padding: 44px 20px 34px; border-radius: 8px 16px 16px 8px; transform: none; }
+  .letter::after { inset: 9px; }
+  .letter > p { font-size: 1.12rem; line-height: 1.58; }
+  .letter__salute { font-size: 2.05rem; }
+  .letter > p.letter__strong { font-size: 1.27rem; }
+  .letter__seal { top: -18px; right: 16px; width: 60px; }
+  .letter__sign-script { font-size: 1.8rem; }
+  .love__list-title { font-size: 1.5rem; }
+  .love__list li { grid-template-columns: 34px 1fr; padding: 15px 0; }
+
+  .finale__panel { padding: 56px 18px 66px; border-radius: 26px; }
+  .finale__year { font-size: clamp(5.2rem, 24vw, 7.6rem); }
+  .finale__title { font-size: clamp(2rem, 8.8vw, 2.7rem); }
+  .finale__skyline { height: 110px; }
+
+  .sound-toggle { min-height: 38px; padding: 0 13px; font-size: 10px; letter-spacing: 0.1em; gap: 7px; }
+  .brand__year { font-size: 25px; }
+  .brand__star { width: 17px; height: 17px; }
+  .site-header { padding: 14px 0; }
+  .site-header.is-scrolled { padding: 8px 0; }
+
+  .intro__sprig { width: 190px; opacity: 0.13; }
+  .intro__title { font-size: clamp(1.9rem, 8.2vw, 2.5rem); }
+  .intro__br { display: none; }
+}
+
+@media (max-width: 380px) {
+  :root { --gutter: 16px; }
+  .hero__title-top { font-size: 2.1rem; }
+  .hero__year { font-size: 5.5rem; }
+  .hero__title-bottom { font-size: 2rem; }
+  .btn { padding: 0 20px; font-size: 12px; letter-spacing: 0.07em; }
+  .wish-card { --pad: 22px; border-radius: 20px; }
+  .wish-card__title { font-size: 1.7rem; }
+  .letter { padding: 40px 17px 30px; }
+  .letter > p { font-size: 1.07rem; }
+  .love__list li { grid-template-columns: 30px 1fr; gap: 6px; }
+  .intro__kicker { letter-spacing: 0.18em; font-size: 9.5px; }
+}
+
+/* ---------- Невысокие экраны (интро должно помещаться) ---------- */
+@media (max-height: 720px) {
+  .intro__ornament { margin-bottom: 12px; }
+  .intro__thread { height: 24px; }
+  .intro__bauble { width: 98px; }
+  .intro__bauble-year { font-size: 2rem; }
+  .intro__kicker { margin-bottom: 10px; }
+  .intro__title { font-size: clamp(1.8rem, 4vw, 2.65rem); }
+  .intro__text { margin-bottom: 16px; }
+  .intro__btn { min-height: 52px; }
+  .intro__hint { display: none; }
+}
+@media (max-height: 560px) {
+  .intro__ornament { display: none; }
+  .intro__kicker { margin-bottom: 12px; }
+}
+
+/* ---------- Уважение к prefers-reduced-motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js [data-reveal],
+  .js .hero [data-hero] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  .gold-text { animation: none !important; }
+  .marquee__track { animation: none !important; transform: none !important; }
+  .intro__content { animation: none !important; }
+  .intro__ornament { animation: none !important; }
+  .orb { animation: none !important; }
+  .twinkle, .star, .bulb, .countdown__sep, .countdown__pulse { animation: none !important; }
+  .snow-dot { animation: none !important; top: var(--y, 40%); opacity: 0.75; }
+  .intro-snowflake { animation: none !important; top: var(--y, 30%); opacity: 0.6; }
+  .wish-panel__shooting { display: none; }
+}
